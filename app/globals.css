@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* 1. VARIABLES DE THÈME (Design Tokens)                                      */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Fond principal de la page  */
+  --background-navbar: #ffffff; 
+  /* --background :#f8faff; */
+   --background :#f8faff;
+  --background-secondary: #f1f5f9;
+  
+   /* Couleur du titre principal  */
+  /* --title: #0f172a;  */
+  --title: #0f1b38; 
+
+  /* Couleur du texte principal  */
+  --foreground: #020817; 
+
+  /* Couleur de la description */
+  --description : #64748b;
+
+  /* Couleur de marque / Actions principales (Boutons, liens actifs, logo) */
+  --primary: #6366f1; 
+   /* --primary: #0471a7;  */
+
+    /* Bouton get started */
+   --buttonBlack: #111827;
+
+  /* État au survol pour les éléments primary (plus foncé en mode clair) */
+  --button-hover: #4f46e5; 
+
+
+  /* Couleur du texte posé SUR une couleur primary  */
+  --primary-foreground: #ffffff; 
+
+  /* Card */
+  --card: #ffffff; 
+  --card-border: rgba(99, 102, 241, 0.2);
+
+  --input-bg: #ffffff;
+
+  /* Blurs */
+  --blur-1: #818cf8; /* indigo-400 */
+  --blur-2: #d8b4fe; /* purple-300 */
+  --blur-3: #93c5fd; /* blue-300 */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. VARIANTES MODE SOMBRE (Dark Mode)                                       */
+/* -------------------------------------------------------------------------- */
+.dark {
+  /* Fond sombre (Bleu nuit très profond) */
+  --background-navbar: #020817; 
+  --background:#020817;
+  --background-secondary: #0b1223;
+  /* --background-secondary: red; */
+
+   /* Couleur du titre principal  */
+  --title: #ffffff; 
+
+  /* Texte clair */
+  --foreground: #ffffff; 
+
+  /* Couleur de la description */
+  --description : #94a3b8;
+
+  /* La couleur primaire reste souvent la même ou s'éclaircit légèrement */
+  --primary: #6366f1; 
+
+  /* Bouton get started */
+  --buttonBlack: var(--primary);
+
+  /* État au survol (plus clair en mode sombre pour l'effet de brillance) */
+  --button-hover: #4f46e5; 
+
+  /* Le texte sur bouton primaire reste blanc */
+  --primary-foreground: #ffffff; 
+
+  /* Card */
+  --card: #0b1223; 
+    --card-border: rgba(255, 255, 255, 0.15);
+
+  --input-bg: #1e293b;
+
+  /* Blurs (Dark Mode) */
+  --blur-1: #4f46e5; /* indigo-600 */
+  --blur-2: #9333ea; /* purple-600 */
+  --blur-3: #2563eb; /* blue-600 */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. MAPPING TAILWIND (Configuration du moteur de rendu)                     */
+/* -------------------------------------------------------------------------- */
+@theme {
+  /* On lie les variables CSS aux utilitaires Tailwind (ex: bg-background, text-primary) */
+  --color-background-navbar: var(--background-navbar);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-button-hover: var(--button-hover);
+  --color-title:var(--title);
+  --color-description :var(--description);
+  --color-buttonBlack:var(--buttonBlack);
+  --color-blur-1: var(--blur-1);
+  --color-blur-2: var(--blur-2);
+  --color-blur-3: var(--blur-3);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-input-bg: var(--input-bg);
+  --color-background-secondary: var(--background-secondary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. STYLES DE BASE (Reset & Defaults)                                       */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  body {
+    /* Applique automatiquement le bon fond et la bonne couleur de texte au chargement */
+    background-color: var(--background); 
+    
+    color: var(--foreground);
+
+  }
+}
+
+@layer components {
+  .auth-input {
+    @apply w-full px-4 py-3.5 bg-input-bg border border-card-border rounded-2xl outline-none 
+           focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all 
+           text-sm text-foreground placeholder:text-description/40 shadow-sm;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. FIX & OVERRIDES                                                         */
+/* -------------------------------------------------------------------------- */
+/* Cache l'overlay d'erreur Next.js qui peut être gênant en développement */
+nextjs-portal {
+  display: none !important;
+}
